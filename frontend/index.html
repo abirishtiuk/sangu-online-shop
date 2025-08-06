@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sangu Online Shop - Organic Food</title>
+  <meta name="description" content="Fresh organic honey and food products with fast delivery and excellent customer service. Shop online at Sangu Online Shop." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <div class="logo" tabindex="0">Sangu Online Shop</div>
+      <button aria-expanded="false" aria-controls="nav-links" class="burger" id="burger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="" tabindex="0">Home</a></li>
+        <li><a href="#services" tabindex="0">Services</a></li>
+        <li><a href="#products" tabindex="0">Products</a></li>
+        <li><a href="#contact" tabindex="0">Contact</a></li>
+        <li><button id="cart-button" aria-label="View cart with 0 items">🛒 Cart (<span id="cart-count">0</span>)</button></li>
+      </ul>
+    </nav>
+
+    <section id="hero" class="hero" role="banner" aria-label="Welcome message">
+      <h1>Welcome to Sangu Online Shop</h1>
+      <p>Fresh & Organic Food Delivered To Your Doorstep</p>
+      <button onclick="scrollToContact()" aria-label="Scroll to contact form">Contact Us</button>
+    </section>
+  </header>
+
+  <main>
+    <section id="services" class="services" aria-label="Our services">
+      <h2>Our Services</h2>
+      <article class="card" tabindex="0">
+        <h3>Fresh Organic Products</h3>
+        <p>Top quality organic honey, nuts, oils, and more.</p>
+      </article>
+      <article class="card" tabindex="0">
+        <h3>Fast Delivery</h3>
+        <p>Reliable delivery to your home or office.</p>
+      </article>
+      <article class="card" tabindex="0">
+        <h3>Customer Support</h3>
+        <p>We are here 24/7 to assist you.</p>
+      </article>
+    </section>
+
+    <section id="products" class="product-section" aria-label="Our organic products">
+      <h2>Our Organic Products</h2>
+      <div class="product-grid" id="product-container" role="list"></div>
+    </section>
+
+    <section id="cart-details" class="cart-details hidden" aria-label="Shopping cart details" role="region" aria-live="polite">
+      <h3>Your Cart</h3>
+      <ul id="cart-items" role="list"></ul>
+      <div class="cart-total">Total: $<span id="cart-total">0.00</span></div>
+      <button id="checkout-btn" disabled aria-label="Proceed to payment">Proceed to Payment</button>
+      <button id="clear-cart-btn">Clear Cart</button>
+      <button id="close-cart-btn" aria-label="Close cart details">Close</button>
+    </section>
+
+    <section id="contact" class="contact-section" aria-label="Contact form">
+      <h2>Contact Us</h2>
+      <form id="contactForm" method="POST" action="/api/contact" novalidate>
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" placeholder="Your Name" required aria-required="true" />
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" placeholder="Your Email" required aria-required="true" />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Your Message" required aria-required="true"></textarea>
+
+        <button type="submit">Send</button>
+        <p class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>© 2025 Sangu Online Shop. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
